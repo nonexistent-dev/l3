@@ -1,4 +1,4 @@
-add_library(l3 OBJECT)
+add_library(l3 STATIC)
 
 file(GLOB_RECURSE APP_CXX_SOURCES CONFIGURE_DEPENDS
   ${CMAKE_CURRENT_SOURCE_DIR}/gpio/*.cpp
