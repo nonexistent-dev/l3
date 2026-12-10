@@ -11,11 +11,8 @@ enum class PinConfig {
   ActiveLow,
 };
 
-template <typename PinT> class OutputPin {
+template <typename PinT, PinConfig Cfg = PinConfig::ActiveHigh> class OutputPin {
 public:
-  explicit OutputPin(PinConfig pin_cfg) : pin_cfg_(pin_cfg) {
-  }
-
   void on() {
     set_active(true);
   }
@@ -31,11 +28,11 @@ public:
   bool is_on() const {
     bool is_high = static_cast<bool>(LL_GPIO_IsOutputPinSet(PinT::port_reg(), PinT::pin_mask));
 
-    if (pin_cfg_ == PinConfig::ActiveLow) {
+    if constexpr (Cfg == PinConfig::ActiveLow) {
       return !is_high;
+    } else {
+      return is_high;
     }
-
-    return is_high;
   }
 
   bool is_off() const {
@@ -43,12 +40,10 @@ public:
   }
 
 private:
-  PinConfig pin_cfg_;
-
   void set_active(bool active) {
     bool set_high = active;
 
-    if (pin_cfg_ == PinConfig::ActiveLow) {
+    if constexpr (Cfg == PinConfig::ActiveLow) {
       set_high = !set_high;
     }
 
