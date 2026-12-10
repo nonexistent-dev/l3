@@ -14,6 +14,8 @@ enum class Port {
 };
 
 template <Port P, std::uint8_t N> struct Pin {
+  static_assert(N < 16, "GPIO pin number must be 0-15");
+
   static constexpr Port port = P;
   static constexpr std::uint8_t pin_number = N;
 
