@@ -22,16 +22,16 @@ template <Port P, std::uint8_t N> struct Pin {
   static constexpr std::uint32_t pin_mask = 1U << N;
 
   static GPIO_TypeDef *port_reg() {
-    switch (P) {
-    case Port::A:
+    if constexpr (P == Port::A) {
       return GPIOA;
-    case Port::B:
+    } else if constexpr (P == Port::B) {
       return GPIOB;
-    case Port::C:
+    } else if constexpr (P == Port::C) {
       return GPIOC;
-    case Port::D:
+    } else if constexpr (P == Port::D) {
       return GPIOD;
-    case Port::H:
+    } else {
+      static_assert(P == Port::H, "Unsupported port");
       return GPIOH;
     }
   }
