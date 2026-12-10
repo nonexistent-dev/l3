@@ -2,6 +2,9 @@
 
 #include "./../chips.hpp"
 
+#include <concepts>
+#include <cstdint>
+
 namespace l3 {
 
 namespace gpio {
@@ -11,7 +14,13 @@ enum class PinConfig {
   ActiveLow,
 };
 
-template <typename PinT, PinConfig Cfg = PinConfig::ActiveHigh> class OutputPin {
+template <typename T>
+concept PinType = requires {
+  { T::port_reg() } -> std::same_as<GPIO_TypeDef *>;
+  { T::pin_mask } -> std::convertible_to<std::uint32_t>;
+};
+
+template <PinType PinT, PinConfig Cfg = PinConfig::ActiveHigh> class OutputPin {
 public:
   void on() {
     set_active(true);
