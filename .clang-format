@@ -1,2 +1,3 @@
 AllowShortFunctionsOnASingleLine: None
+AllowShortNamespacesOnASingleLine: false
 ColumnLimit: 120
