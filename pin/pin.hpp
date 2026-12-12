@@ -35,6 +35,21 @@ template <Port P, std::uint8_t N> struct Pin {
       return GPIOH;
     }
   }
+
+  static void enable_clock() {
+    if constexpr (P == Port::A) {
+      LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOA);
+    } else if constexpr (P == Port::B) {
+      LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOB);
+    } else if constexpr (P == Port::C) {
+      LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOC);
+    } else if constexpr (P == Port::D) {
+      LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOD);
+    } else {
+      static_assert(P == Port::H, "Unsupported port");
+      LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOH);
+    }
+  }
 };
 
 } // namespace l3
